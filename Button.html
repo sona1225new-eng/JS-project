@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tailwind Error Example</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+
+<div class="bg-white p-6 rounded-lg shadow-lg text-center w-64">
+    <h3 class="text-lg font-bold mb-2">Product Name</h3>
+    <p class="mb-4">₹499</p>
+
+    <button onclick="addToBag()" 
+        class="bg-black text-white px-4 py-2 rounded hover:bg-gray-800">
+        Add to Bag
+    </button>
+
+    <button onclick="toggleWishlist(this)" 
+        class="bg-gray-200 px-4 py-2 rounded mt-2">
+        ♡ Wishlist
+    </button>
+
+    <p class="mt-3 font-semibold">
+        Bag Items: <span id="count">0</span>
+    </p>
+</div>
+
+<script>
+let count = 0;
+
+function addToBag() {
+    count++;
+    document.getElementById("count").innerText = count;
+}
+
+function toggleWishlist(btn) {
+    btn.classList.toggle("bg-red-500");
+    btn.classList.toggle("text-white");
+
+    if (btn.innerText.includes("Wishlist")) {
+        btn.innerText = "❤️ Wishlisted";
+    } else {
+        btn.innerText = "♡ Wishlist";
+    }
+}
+</script>
+
+</body>
+</html>

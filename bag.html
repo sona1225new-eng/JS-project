@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myntra bag</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <main>
+      <!--add to bag button-->
+        <button class="bg-green-500  p-2 rounded-lg" onclick=" cartquantity +=1; document.querySelector('h1').
+          innerText = `your bag has ${cartquantity} item`;">Add to bag</button>
+
+           <!--wishlist button-->
+        <button class="wish" onclick="cartquantity -= 1; document.querySelector('h1').
+          innerText = `your bag has ${cartquantity} item`;">move to wishlist</button>
+
+          <!--sale item button-->
+         <button class="bg-green-500  px-18px p-2 rounded-lg" onclick="cartquantity=cartquantity+2; document.querySelector('h1').
+          innerText = `your bag has ${cartquantity} item`;">Add 1+1 sale item</button>
+
+         <h1 class="text-3xl mt-10"></h1>
+         <script>
+          let cartquantity = 0;
+          document.querySelector('h1').
+          innerText = `your bag has ${cartquantity} item`;
+         </script>
+</body>
+</html>
